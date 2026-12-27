@@ -39,11 +39,15 @@ pub enum Family {
     GrblHal,
     /// `LinuxCNC`.
     LinuxCnc,
+    /// Smoothieware.
+    Smoothie,
+    /// Duet / `RepRapFirmware` in CNC mode.
+    Duet,
 }
 
 /// The dialect key a connector without a machine config uses for `family` and `mode`: the GRBL
-/// family's `mill-` and `laser-` keys, `LinuxCNC`'s `mill-linuxcnc`, and none for a laser job on
-/// `LinuxCNC` (spindle jobs only for now).
+/// family's `mill-` and `laser-` keys, `mill-linuxcnc`, `mill-smoothie` and `mill-duet`, and none
+/// for a laser job on `LinuxCNC`, Smoothieware or a Duet (spindle jobs only for now).
 #[must_use]
 pub const fn default_key(mode: JobMode, family: Family) -> Option<&'static str> {
     match (mode, family) {
@@ -52,7 +56,9 @@ pub const fn default_key(mode: JobMode, family: Family) -> Option<&'static str> 
         (JobMode::Spindle, Family::LinuxCnc) => Some(g::Dialect::LinuxCnc.key()),
         (JobMode::Laser, Family::Grbl) => Some(laser::Dialect::Grbl.key()),
         (JobMode::Laser, Family::GrblHal) => Some(laser::Dialect::GrblHal.key()),
-        (JobMode::Laser, Family::LinuxCnc) => None,
+        (JobMode::Spindle, Family::Smoothie) => Some(g::Dialect::Smoothie.key()),
+        (JobMode::Spindle, Family::Duet) => Some(g::Dialect::Duet.key()),
+        (JobMode::Laser, Family::LinuxCnc | Family::Smoothie | Family::Duet) => None,
     }
 }
 
