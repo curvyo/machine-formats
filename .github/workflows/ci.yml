@@ -1,0 +1,92 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: nextest,cargo-deny
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --message-format=short -- -D warnings
+      - run: cargo nextest run --status-level fail
+      - run: cargo build -q --lib --target wasm32-unknown-unknown
+      - run: cargo clippy --lib --target wasm32-unknown-unknown -- -D warnings
+      # The embroidery goldens are compared in wasm too, in Node.
+      - name: Install wasm-bindgen CLI matching Cargo.lock
+        run: |
+          set -euo pipefail
+          version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | grep '^version' | head -1 | sed -E 's/version = "(.*)"/\1/')
+          cargo install wasm-bindgen-cli --version "$version" --locked
+      - name: Embroidery goldens on wasm32-unknown-unknown
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+        run: cargo test --target wasm32-unknown-unknown --test embroidery_goldens
+      - run: cargo doc -q --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo deny check
+      - name: No dependency named curvyo-*
+        run: |
+          set -euo pipefail
+          if cargo metadata --format-version=1 | jq -e '.packages[].dependencies[].name | select(startswith("curvyo-"))' >/dev/null; then
+            echo "::error::a dependency name starts with curvyo-"
+            exit 1
+          fi
+      - name: The tag equals v + the crate version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -euo pipefail
+          version=$(cargo metadata --no-deps --format-version=1 | jq -r '.packages[] | select(.name == "machine-formats-core") | .version')
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME is not v$version"
+            exit 1
+          fi
+
+  dco:
+    name: dco
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Every commit carries a Signed-off-by line of its author
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -u
+          status=0
+          for sha in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            email=$(git log -1 --format=%ae "$sha")
+            name=$(git log -1 --format=%an "$sha")
+            case "$name" in *"[bot]") continue ;; esac
+            if ! git log -1 --format=%B "$sha" | grep -iqE "^Signed-off-by: .+ <${email}>[[:space:]]*$"; then
+              echo "::error::${sha:0:10} lacks Signed-off-by: <$email> (fix: git rebase --signoff $BASE)"
+              status=1
+            fi
+          done
+          exit $status
