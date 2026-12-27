@@ -1,6 +1,7 @@
 # Notice: machine-formats-core (embroidery)
 
-The `embroidery` module is Curvyo's own code under Curvyo's licence (AGPL-3.0-or-later), with functions and tables transliterated
+This crate is MIT OR Apache-2.0 (see `LICENSE-MIT` and `LICENSE-APACHE`). The files of the `embroidery` module listed below
+carry `(MIT OR Apache-2.0) AND MIT` in their SPDX header: the crate's own code, with functions and tables transliterated
 from **pyembroidery** (https://github.com/EmbroidePy/pyembroidery), pinned at commit
 `c16d1b46390a1632ee36ff98eb8b3ec01934a8e9`, read on 2026-11-27 (DST) and 2026-12-01 (JEF, EXP,
 PES, VP3, XXX, U01, the readers). The stitch list is Y up from the work-area centre, so pyembroidery's Y flip moves to the

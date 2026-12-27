@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
+// SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT
 // `write_pec` and `encode` are transliterated from pyembroidery `pyembroidery/PecWriter.py`
 // (`write_pec`, `write_pec_header`, `write_pec_block`, `write_value`, `pec_encode`)
 // (https://github.com/EmbroidePy/pyembroidery, commit c16d1b46, MIT, Copyright (c) 2018 the

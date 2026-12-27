@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
+// SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT
 // Transliterated from pyembroidery `pyembroidery/PesReader.py` (`read`, `read_pes_string`,
 // `read_pes_metadata`, `read_pes_thread`, `read_pes_header_version_*`), commit c16d1b46, MIT,
 // Copyright (c) 2018 the pyembroidery authors; see `NOTICE.md`.

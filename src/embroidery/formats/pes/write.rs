@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
+// SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT
 // `write_pes` and `segments` are transliterated from pyembroidery `pyembroidery/PesWriter.py`
 // (`write_version_1`, `write_pes_header_v1`, `write_pes_blocks`, `write_pes_sewsegheader`,
 // `get_as_segments_blocks`, `write_pes_embsewseg_segments`) and `pyembroidery/EmbPattern.py`

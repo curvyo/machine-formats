@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
+// SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT
 // `BLANK`, `draw_scaled` and `mark` are transliterated from pyembroidery
 // `pyembroidery/PecGraphics.py` (`blank`, `draw_scaled`, `graphic_mark_bit`) and the icon loop of
 // `pyembroidery/PecWriter.py` (`write_pec_graphics`) (https://github.com/EmbroidePy/pyembroidery,

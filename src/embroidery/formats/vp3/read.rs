@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
+// SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT
 // Transliterated from pyembroidery `pyembroidery/Vp3Reader.py` (`read`, `vp3_read_colorblock`,
 // `vp3_read_thread`), commit c16d1b46, MIT, Copyright (c) 2018 the pyembroidery authors; see
 // `NOTICE.md`.

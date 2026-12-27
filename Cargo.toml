@@ -1,23 +1,42 @@
 [package]
 name = "machine-formats-core"
 version = "0.1.0"
-edition.workspace = true
-rust-version.workspace = true
-# AGPL while it is a workspace member; the cut publishes it under MIT OR Apache-2.0 (ADR g155 decision 5, Frage js0z A).
-license.workspace = true
-description = "The machine writers of Curvyo: a typed program in, the text of a controller's dialect out. Pure, no Curvyo dependency (ADR g155)."
+edition = "2024"
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+description = "Machine file formats as pure functions: G-code and laser dialects, HPGL, GP-GL, DXF and Design Space SVG for plotters, and embroidery stitch files (DST, JEF, EXP, PES, VP3, XXX, U01). No I/O, builds for wasm32."
+repository = "https://github.com/curvyo/machine-formats"
+readme = "README.md"
+keywords = ["gcode", "laser", "plotter", "embroidery", "wasm"]
+categories = ["encoding", "wasm"]
+publish = false
 
-[lints]
-workspace = true
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
 
 [dependencies]
-serde.workspace = true
-thiserror.workspace = true
+serde = { version = "1", default-features = false, features = ["derive", "std"] }
+thiserror = { version = "2", default-features = false, features = ["std"] }
 
 [dev-dependencies]
-serde_json.workspace = true
+serde_json = { version = "1", default-features = false, features = ["std"] }
 
-# The embroidery goldens are also compared in the wasm build, in Node (the embroidery crate's
-# `adrs.md` EM9); MIT OR Apache-2.0, already in the lock file through the laser's tests.
+# The embroidery goldens are also compared in the wasm build, in Node.
 [target.'cfg(target_arch = "wasm32")'.dev-dependencies]
 wasm-bindgen-test = "0.3"
+
+[workspace]
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 3

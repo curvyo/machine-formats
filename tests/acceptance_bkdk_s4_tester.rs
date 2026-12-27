@@ -407,25 +407,6 @@ fn s4_c1_no_dialect_word_literal_outside_the_tables_in_the_laser_writer() {
     );
 }
 
-// ---------------------------------------------------------------- S4-C14 guide section
-
-#[test]
-fn s4_c14_the_guide_has_its_section_and_names_goldens_that_exist() {
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    let guide = std::fs::read_to_string(root.join("../docs/guides/connector-without-a-machine.md"))
-        .unwrap();
-    assert!(guide.contains("## Laser dialects without hardware (bkdk slice 4)"));
-    for g in ["smoothie", "fluidnc", "marlin"] {
-        assert!(guide.contains(&format!("laser_{g}_dynamic.gcode")), "{g}");
-        assert!(
-            root.join(format!("tests/fixtures/laser_{g}_dynamic.gcode"))
-                .exists(),
-            "{g}"
-        );
-    }
-    assert!(guide.contains("not from firmware") && guide.contains("is not FluidNC"));
-}
-
 /// S4-C5 (fix round 2, tester round 3): the same air-pump marker is refused on Smoothieware and
 /// Marlin whether or not a pump drive is configured, with the line, a word and the dialect named,
 /// and `laser-grblhal` still writes the pump.

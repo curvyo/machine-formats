@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
+// SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT
 // Transliterated from pyembroidery `pyembroidery/PecReader.py` (`read_pec`, `map_pec_colors`,
 // `process_pec_colors`, `process_pec_table`, `read_pec_stitches`, `signed12`, `signed7`), commit
 // c16d1b46, MIT, Copyright (c) 2018 the pyembroidery authors; see `NOTICE.md`.

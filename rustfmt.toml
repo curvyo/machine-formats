@@ -1,0 +1,2 @@
+# Must match `edition` in Cargo.toml.
+edition = "2024"

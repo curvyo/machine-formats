@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
+// SPDX-License-Identifier: (MIT OR Apache-2.0) AND MIT
 // `write_vp3` is transliterated from pyembroidery `pyembroidery/Vp3Writer.py` (`write`,
 // `write_file`, `write_design_block`, `write_vp3_colorblock`, `vp3_write_thread`,
 // `write_stitches_block`) (https://github.com/EmbroidePy/pyembroidery, commit c16d1b46, MIT,
