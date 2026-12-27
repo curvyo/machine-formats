@@ -32,6 +32,8 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --message-format=short -- -D warnings
       - run: cargo nextest run --status-level fail
+      # nextest skips doctests; this runs the README usage sketch.
+      - run: cargo test --doc
       - run: cargo build -q --lib --target wasm32-unknown-unknown
       - run: cargo clippy --lib --target wasm32-unknown-unknown -- -D warnings
       # The embroidery goldens are compared in wasm too, in Node.
@@ -84,7 +86,7 @@ jobs:
             email=$(git log -1 --format=%ae "$sha")
             name=$(git log -1 --format=%an "$sha")
             case "$name" in *"[bot]") continue ;; esac
-            if ! git log -1 --format=%B "$sha" | grep -iqE "^Signed-off-by: .+ <${email}>[[:space:]]*$"; then
+            if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$sha" | grep -iqF "<${email}>"; then
               echo "::error::${sha:0:10} lacks Signed-off-by: <$email> (fix: git rebase --signoff $BASE)"
               status=1
             fi

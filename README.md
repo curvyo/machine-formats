@@ -11,7 +11,7 @@ and no dependency beyond `serde` and `thiserror`. It builds for `wasm32-unknown-
 | `plotter` | HPGL, GP-GL, CutcutGo G-code, DXF R12 and Design Space SVG | `PlotterJob`, `PlotterMachine` |
 | `embroidery` | DST, JEF, EXP, PES, VP3, XXX and U01: writers and readers, thread charts | `StitchJob` |
 
-**Not built:** Ruida, Epilog and xTool writers. No code exists for them.
+**Not built:** Ruida, Epilog and xTool writers (Curvyo spec 1n95, slices H to J). No code exists for them.
 
 ```rust
 use machine_formats_core::embroidery::{
@@ -63,6 +63,6 @@ parts of pyembroidery (MIT); its notice is in `NOTICE.md`.
 ## Contributing
 
 Pull requests are welcome. Every commit needs a `Signed-off-by` line (Developer Certificate of
-Origin 1.1): `git commit -s`, and `git rebase --signoff` for existing commits. Before a push:
+Origin 1.1): `git commit -s`, and `git rebase --signoff` for existing commits. Commits before `b55a25b` predate the DCO check. Before a push:
 `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`. A contribution is
 licensed under `MIT OR Apache-2.0`, like the crate.

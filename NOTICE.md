@@ -1,4 +1,4 @@
-# Notice: machine-formats-core (embroidery)
+# Notice: third-party code in machine-formats-core
 
 This crate is MIT OR Apache-2.0 (see `LICENSE-MIT` and `LICENSE-APACHE`). The files of the `embroidery` module listed below
 carry `(MIT OR Apache-2.0) AND MIT` in their SPDX header: the crate's own code, with functions and tables transliterated
