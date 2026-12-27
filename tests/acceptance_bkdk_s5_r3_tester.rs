@@ -301,20 +301,13 @@ fn all_rs(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// S5-C4 (restated, ADR C31 decision 6): `micrometres` and `mm_of_um` are defined once, in the
-/// formats crate's `units.rs`, and nowhere in the cutter, CNC or embroidery crates.
+/// S5-C4 (restated, ADR C31 decision 6): `micrometres` and `mm_of_um` are defined once, in this
+/// crate's `units.rs`. (The check that no other Curvyo crate defines them stays in Curvyo.)
 #[test]
 fn s5_c4_the_micrometre_rule_is_defined_once() {
-    let repo = crate_dir().parent().unwrap().to_owned();
+    let repo = crate_dir();
     let mut files = Vec::new();
-    for dir in [
-        "machine-formats-core",
-        "curvyo-cutter-core",
-        "curvyo-cnc-core",
-        "curvyo-embroidery-core",
-    ] {
-        all_rs(&repo.join(dir).join("src"), &mut files);
-    }
+    all_rs(&repo.join("src"), &mut files);
     let mut found = Vec::new();
     for f in files {
         let text = std::fs::read_to_string(&f).unwrap();
@@ -333,8 +326,8 @@ fn s5_c4_the_micrometre_rule_is_defined_once() {
     assert_eq!(
         found,
         [
-            "machine-formats-core/src/units.rs: fn micrometres(",
-            "machine-formats-core/src/units.rs: fn mm_of_um(",
+            "src/units.rs: fn micrometres(",
+            "src/units.rs: fn mm_of_um("
         ],
         "{found:#?}"
     );
