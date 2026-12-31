@@ -2,7 +2,7 @@
 
 Machine file formats as pure functions: a typed job in, the bytes or text of one machine's format
 out (embroidery formats also read back in). Pure Rust, no filesystem, network, clock or threads,
-and no dependency beyond `serde` and `thiserror`. It builds for `wasm32-unknown-unknown`.
+and no dependency beyond `serde`, `thiserror` and `libm`. It builds for `wasm32-unknown-unknown`.
 
 | Family | Formats | Job type |
 |---|---|---|

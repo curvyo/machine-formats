@@ -24,7 +24,7 @@ fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// S5-C2: the crate depends on `serde` and `thiserror` only (dev: `serde_json`, and `wasm-bindgen-test`
+/// S5-C2: the crate depends on `serde`, `thiserror` and `libm` only (dev: `serde_json`, and `wasm-bindgen-test`
 /// on wasm32), names no Curvyo crate in code or manifest, and no bare `f64` field sits in a pub
 /// job type except the `Mm` newtype.
 #[test]
@@ -48,7 +48,8 @@ fn s5_c2_the_crate_depends_on_nothing_of_curvyo() {
         }
     }
     deps.sort();
-    assert_eq!(deps, ["serde", "thiserror"]);
+    // `libm`: the float functions of the chord writer (ADR vtqk of the Curvyo repository).
+    assert_eq!(deps, ["libm", "serde", "thiserror"]);
     assert!(
         !toml.to_lowercase().contains("curvyo-"),
         "no Curvyo crate in the manifest"

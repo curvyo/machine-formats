@@ -208,7 +208,7 @@ impl Build {
             let first = k == 0 || ops[k - 1].kind != MoveKind::Plunge;
             let new_hole = spots
                 .last()
-                .is_none_or(|p| (p[0] - m.to.x()).hypot(p[1] - m.to.y()) > 1e-6);
+                .is_none_or(|p| libm::hypot(p[0] - m.to.x(), p[1] - m.to.y()) > 1e-6);
             if m.kind == MoveKind::Plunge && first && new_hole {
                 spots.push([m.to.x(), m.to.y()]);
             }
