@@ -141,7 +141,7 @@ pub fn arc_length(from: WorkPoint, to: WorkPoint, arc: ArcTo) -> f64 {
         (from.x() - c.0, from.y() - c.1),
         (to.x() - c.0, to.y() - c.1),
     );
-    let mut sweep = (a.0 * b.1 - a.1 * b.0).atan2(a.0 * b.0 + a.1 * b.1);
+    let mut sweep = libm::atan2(a.0 * b.1 - a.1 * b.0, a.0 * b.0 + a.1 * b.1);
     if arc.clockwise {
         sweep = -sweep;
     }
@@ -150,7 +150,8 @@ pub fn arc_length(from: WorkPoint, to: WorkPoint, arc: ArcTo) -> f64 {
     }
     let r = (a.0 * a.0 + a.1 * a.1).sqrt();
     let dz = to.z() - from.z();
-    ((r * sweep).powi(2) + dz * dz).sqrt()
+    let along = r * sweep;
+    (along * along + dz * dz).sqrt()
 }
 
 /// One tool of the job as the writer needs it: its names and its speed.

@@ -1,6 +1,6 @@
 [package]
 name = "machine-formats-core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.94"
 license = "MIT OR Apache-2.0"
@@ -24,6 +24,7 @@ expect_used = "warn"
 [dependencies]
 serde = { version = "1", default-features = false, features = ["derive", "std"] }
 thiserror = { version = "2", default-features = false, features = ["std"] }
+libm = { version = "0.2.16", default-features = false }
 
 [dev-dependencies]
 serde_json = { version = "1", default-features = false, features = ["std"] }

@@ -64,7 +64,7 @@ impl StitchPoint {
     pub fn distance_mm(self, other: Self) -> f64 {
         let dx = f64::from(other.x.get() - self.x.get());
         let dy = f64::from(other.y.get() - self.y.get());
-        dx.hypot(dy) / 10.0
+        libm::hypot(dx, dy) / 10.0
     }
 }
 

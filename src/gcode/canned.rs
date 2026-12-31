@@ -30,7 +30,7 @@ pub(super) fn write(w: &mut Writer, moves: &[Move], start: usize, cycle: DrillCy
         // A hole's pecks share its point; the next hole is at least a drill apart.
         let new_hole = holes
             .last()
-            .is_none_or(|&(x, y)| (x - m.to.x()).hypot(y - m.to.y()) > 1e-6);
+            .is_none_or(|&(x, y)| libm::hypot(x - m.to.x(), y - m.to.y()) > 1e-6);
         if m.kind == MoveKind::Plunge && first && new_hole {
             holes.push((m.to.x(), m.to.y()));
         }

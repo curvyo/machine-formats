@@ -512,7 +512,8 @@ const ARC_RADIUS_TOLERANCE_UM: f64 = 5.0;
 /// Whether `end` is as far from `centre` as `start` is, within [`ARC_RADIUS_TOLERANCE_UM`].
 fn on_circle(start: [i64; 3], centre: [Length; 2], end: [i64; 3]) -> bool {
     #[allow(clippy::cast_precision_loss)] // invariant: micrometres far below 2^53
-    let radius = |p: [i64; 3]| ((p[0] - centre[0].0) as f64).hypot((p[1] - centre[1].0) as f64);
+    let radius =
+        |p: [i64; 3]| libm::hypot((p[0] - centre[0].0) as f64, (p[1] - centre[1].0) as f64);
     (radius(start) - radius(end)).abs() <= ARC_RADIUS_TOLERANCE_UM
 }
 

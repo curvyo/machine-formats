@@ -27,9 +27,9 @@ impl Writer {
         let mm = |v: Option<i64>| v.unwrap_or(0) as f64 / 1000.0;
         let from = [mm(self.at[0]), mm(self.at[1]), mm(self.at[2])];
         let (cx, cy) = (centre.x(), centre.y());
-        let r = (from[0] - cx).hypot(from[1] - cy);
-        let a0 = (from[1] - cy).atan2(from[0] - cx);
-        let a1 = (to.y() - cy).atan2(to.x() - cx);
+        let r = libm::hypot(from[0] - cx, from[1] - cy);
+        let a0 = libm::atan2(from[1] - cy, from[0] - cx);
+        let a1 = libm::atan2(to.y() - cy, to.x() - cx);
         let mut sweep = if clockwise {
             -(a0 - a1).rem_euclid(TAU)
         } else {
@@ -39,7 +39,7 @@ impl Writer {
         if sweep.abs() < 1e-9 && r > 0.0 {
             sweep = if clockwise { -TAU } else { TAU };
         }
-        let step = 2.0 * (1.0 - CHORD_TOLERANCE / r.max(CHORD_TOLERANCE)).acos();
+        let step = 2.0 * libm::acos(1.0 - CHORD_TOLERANCE / r.max(CHORD_TOLERANCE));
         // invariant: the count is a small positive whole number
         #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
         let n = (sweep.abs() / step.max(1e-6)).ceil().max(1.0) as usize;
@@ -51,8 +51,8 @@ impl Writer {
             } else {
                 let a = a0 + sweep * t;
                 [
-                    cx + r * a.cos(),
-                    cy + r * a.sin(),
+                    cx + r * libm::cos(a),
+                    cy + r * libm::sin(a),
                     from[2] + (to.z() - from[2]) * t,
                 ]
             };
