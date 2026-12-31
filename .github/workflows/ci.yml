@@ -36,16 +36,16 @@ jobs:
       - run: cargo test --doc
       - run: cargo build -q --lib --target wasm32-unknown-unknown
       - run: cargo clippy --lib --target wasm32-unknown-unknown -- -D warnings
-      # The embroidery goldens are compared in wasm too, in Node.
+      # The embroidery and chord goldens are compared in wasm too, in Node.
       - name: Install wasm-bindgen CLI matching Cargo.lock
         run: |
           set -euo pipefail
           version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | grep '^version' | head -1 | sed -E 's/version = "(.*)"/\1/')
           cargo install wasm-bindgen-cli --version "$version" --locked
-      - name: Embroidery goldens on wasm32-unknown-unknown
+      - name: Embroidery and chord goldens on wasm32-unknown-unknown
         env:
           CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
-        run: cargo test --target wasm32-unknown-unknown --test embroidery_goldens
+        run: cargo test --target wasm32-unknown-unknown --test embroidery_goldens --test chords_goldens
       - run: cargo doc -q --no-deps
         env:
           RUSTDOCFLAGS: -D warnings
